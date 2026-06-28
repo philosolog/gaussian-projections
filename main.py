@@ -15,9 +15,9 @@ from plotly.subplots import make_subplots
 
 DEFAULT_MEAN = [0.0, 0.0, 0.0]
 DEFAULT_COVARIANCE = [
-    [3.0, 1.1, 0.4],
-    [1.1, 1.6, 0.5],
-    [0.4, 0.5, 0.9],
+    [1, 0, 0],
+    [0, 1, 0],
+    [0, 0, 1],
 ]
 
 

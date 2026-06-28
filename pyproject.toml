@@ -3,8 +3,18 @@ name = "gaussian-projections"
 version = "0.1.0"
 description = "Render multivariate Gaussian densities and coordinate marginals."
 readme = "README.md"
-requires-python = ">=3.11"
+requires-python = ">=3.14"
 dependencies = [
-    "numpy>=2.0",
-    "plotly>=5.20",
+    "numpy>=2.5.0",
+    "plotly>=6.8.0",
 ]
+
+[project.scripts]
+gaussian-projections = "main:main"
+
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+py-modules = ["main"]

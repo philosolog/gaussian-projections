@@ -18,7 +18,7 @@ uv sync
 Default 3D Gaussian plus all 2D and 1D marginals:
 
 ```bash
-uv run python main.py
+uv run gaussian-projections
 ```
 
 Custom 4D Gaussian, selected projections:
@@ -33,6 +33,8 @@ uv run python main.py \
 
 Useful options:
 
+- `--mean`: mean vector; defaults to zero for custom covariance.
+- `--covariance`: covariance matrix JSON; defaults to identity for custom mean.
 - `--axes`: 1-based axis groups; max 3 axes per rendered projection.
 - `--max-projection-dim`: default `3`; controls default generated projections.
 - `--grid`: density grid resolution per axis.
