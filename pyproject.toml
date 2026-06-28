@@ -1,0 +1,10 @@
+[project]
+name = "gaussian-projections"
+version = "0.1.0"
+description = "Render multivariate Gaussian densities and coordinate marginals."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "numpy>=2.0",
+    "plotly>=5.20",
+]
