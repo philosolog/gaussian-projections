@@ -273,7 +273,7 @@ def render_gaussian(
         specs=specs,
         subplot_titles=titles,
         horizontal_spacing=0.06,
-        vertical_spacing=0.1,
+        vertical_spacing=min(0.1, 0.3 / rows),  # plotly allows at most 1 / (rows - 1)
     )
 
     scene_count = 0
@@ -304,14 +304,14 @@ def render_gaussian(
     return output
 
 
-def load_covariance(args: argparse.Namespace) -> np.ndarray:
+def load_covariance(args: argparse.Namespace) -> np.ndarray | None:
     if args.covariance and args.covariance_file:
         raise ValueError("use either --covariance or --covariance-file, not both")
     if args.covariance_file:
         return parse_matrix(Path(args.covariance_file).read_text())
     if args.covariance:
         return parse_matrix(args.covariance)
-    return np.asarray(DEFAULT_COVARIANCE, dtype=float)
+    return None
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -342,7 +342,12 @@ def main() -> None:
         raise ValueError("--sigma-span must be positive")
 
     covariance = load_covariance(args)
-    mean = np.asarray(args.mean if args.mean is not None else DEFAULT_MEAN, dtype=float)
+    mean = None if args.mean is None else np.asarray(args.mean, dtype=float)
+    # With only one of the two given, the other takes its size.
+    if covariance is None:
+        covariance = np.asarray(DEFAULT_COVARIANCE, dtype=float) if mean is None else np.eye(mean.size)
+    if mean is None:
+        mean = np.zeros(covariance.shape[0]) if covariance.ndim else np.asarray(DEFAULT_MEAN)
     gaussian = Gaussian(mean, covariance)
     projections = parse_projection_axes(args.axes, gaussian.dim, args.max_projection_dim)
     output = render_gaussian(gaussian, projections, args.output, args.grid, args.sigma_span)
